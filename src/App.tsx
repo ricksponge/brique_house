@@ -13,7 +13,7 @@ import {
   formatNumberFR,
   formatPriceFR,
 } from './data/sets';
-import { NordHouse3D } from './components/NordHouse3D';
+import { RegionalHouse3D } from './components/RegionalHouse3D';
 import { SetFallbackSvg } from './components/SetFallbackSvg';
 import { CartItem, CartPanel } from './components/CartPanel';
 import { OrderModal } from './components/OrderModal';
@@ -308,10 +308,10 @@ export default function App() {
               </div>
             )}
 
-            {/* Main Visual Viewport (3D Canvas or Studio Photo with Fallback) */}
-            <div className="relative h-[360px] w-full bg-[#d7d1c6] sm:h-[450px] lg:h-[490px]">
+            {/* Main Visual Viewport (Studio Photo or Interactive 3D Canvas) */}
+            <div className="relative h-[360px] w-full bg-[#dcd6cb] sm:h-[450px] lg:h-[490px]">
               {currentView.type === '3d' ? (
-                <NordHouse3D />
+                <RegionalHouse3D setId={currentSet.id} />
               ) : failedImages[currentView.id] || !currentView.src ? (
                 <SetFallbackSvg
                   setId={currentSet.id}
@@ -329,6 +329,21 @@ export default function App() {
                 />
               )}
 
+              {/* Quick 3D Studio toggle button when viewing a studio photo */}
+              {currentView.type === 'image' && currentSet.hasInteractive3D && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx3d = currentSet.views.findIndex((v) => v.type === '3d');
+                    if (idx3d !== -1) setActiveViewIndex(idx3d);
+                  }}
+                  className="absolute top-3.5 right-3.5 inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#d4a359]/55 bg-[#0c0e12]/88 px-3.5 py-2 text-xs font-semibold text-[#eab96e] shadow-lg transition-colors hover:border-[#eab96e] hover:bg-[#141820] focus-visible:outline-2 focus-visible:outline-[#d4a359]"
+                >
+                  <Box className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Explorer en 3D 360°</span>
+                </button>
+              )}
+
               {/* Subtle bottom caption bar for photo views */}
               {currentView.type === 'image' && (
                 <div className="pointer-events-none absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 pt-10 pb-3.5">
@@ -342,9 +357,13 @@ export default function App() {
               )}
             </div>
 
-            {/* Thumbnail Strip (for Nord multi-view: 3D + 3 angles) */}
+            {/* Thumbnail Strip (Studio Photos + Interactive 3D) */}
             {currentSet.views.length > 1 && (
-              <div className="grid grid-cols-4 gap-2.5 border-t border-white/[0.08] bg-[#141820] px-5 py-3.5 sm:px-6">
+              <div
+                className={`grid gap-2.5 border-t border-white/[0.08] bg-[#141820] px-5 py-3.5 sm:px-6 ${
+                  currentSet.views.length >= 4 ? 'grid-cols-4' : 'grid-cols-2 sm:max-w-md'
+                }`}
+              >
                 {currentSet.views.map((view, idx) => {
                   const isSelected = idx === activeViewIndex;
                   const thumbKey = `thumb-${view.id}`;
@@ -573,7 +592,7 @@ export default function App() {
                     )}
                     {set.hasInteractive3D && (
                       <span className="absolute top-2.5 left-2.5 rounded bg-[#0c0e12]/85 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide text-[#eab96e]">
-                        3D + 3 vues
+                        {set.views.length > 2 ? '3 vues + 3D' : 'Photo + 3D'}
                       </span>
                     )}
                   </div>

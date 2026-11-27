@@ -1,3 +1,15 @@
+import nordDetailEntreeImg from '../assets/images/nord_detail_entree_1795806414419.jpg';
+import setAlsaceImg from '../assets/images/set_alsace_1795806415462.jpg';
+import setBretagneImg from '../assets/images/set_bretagne_1795806417178.jpg';
+import setProvenceImg from '../assets/images/set_provence_1795806422118.jpg';
+import setSavoieImg from '../assets/images/set_savoie_1795806420051.jpg';
+
+const BASE = import.meta.env.BASE_URL;
+const nordAvantImg = `${BASE}assets/aistudio/Gemini_Generated_Image_402422f8.jpeg`;
+const nordJardinImg = `${BASE}assets/aistudio/Gemini_Generated_Image__2__288b60b1.jpeg`;
+
+export type RegionalSetId = 'nord' | 'alsace' | 'bretagne' | 'provence' | 'savoie';
+
 export interface ProductView {
   id: string;
   label: string;
@@ -9,8 +21,9 @@ export interface ProductView {
 }
 
 export interface BrickSet {
-  id: string;
+  id: RegionalSetId;
   ref: string;
+  plaqueText: string;
   region: string;
   title: string;
   subtitle: string;
@@ -31,6 +44,7 @@ export const REGIONAL_SETS: BrickSet[] = [
   {
     id: 'nord',
     ref: 'RÉF. NPC-1997',
+    plaqueText: 'NPC-1997 · Nord-Pas-de-Calais',
     region: 'Nord-Pas-de-Calais',
     title: 'Maison en Briques Rouges du Nord',
     subtitle: 'Pavillon de caractère sur sous-sol, cyprès élancés & jardin clos',
@@ -46,25 +60,17 @@ export const REGIONAL_SETS: BrickSet[] = [
       'Toiture bicolore en tuiles terre cuite & ocre avec antenne râteau',
       'Double façade détaillée : perron, garage en sous-sol et jardin arrière clos',
       'Terrasse en damier avec table 6 places, fauteuil rotin, store et nichoir',
-      'Modèle 3D interactif avec ouverture du toit sur l’aménagement intérieur',
+      'Rendu 3D interactif à 360° avec ouverture du toit sur l’aménagement intérieur',
     ],
-    thumbnail: '/assets/aistudio/Gemini_Generated_Image_402422f8.jpeg',
+    thumbnail: nordAvantImg,
     hasInteractive3D: true,
     views: [
-      {
-        id: 'nord-3d',
-        label: 'Rendu 3D interactif',
-        shortLabel: 'Vue 3D',
-        type: '3d',
-        alt: 'Rendu 3D interactif de la Maison en Briques Rouges du Nord',
-        caption: 'Explorez chaque brique à 360°, zoomez ou soulevez la toiture',
-      },
       {
         id: 'nord-3q-avant',
         label: 'Vue 3/4 avant',
         shortLabel: '3/4 Avant',
         type: 'image',
-        src: '/assets/aistudio/Gemini_Generated_Image_402422f8.jpeg',
+        src: nordAvantImg,
         alt: 'Vue 3/4 avant de la Maison en Briques Rouges du Nord en briques de collection',
         caption: 'Façade principale, perron en briques, double cyprès et clôture cintrée',
       },
@@ -73,7 +79,7 @@ export const REGIONAL_SETS: BrickSet[] = [
         label: 'Jardin & terrasse',
         shortLabel: 'Jardin',
         type: 'image',
-        src: '/assets/aistudio/Gemini_Generated_Image__2__288b60b1.jpeg',
+        src: nordJardinImg,
         alt: 'Vue arrière jardin et terrasse de la Maison en Briques Rouges du Nord',
         caption: 'Terrasse damier, baie vitrée sous store, haies taillées et massif de rosiers',
       },
@@ -82,15 +88,24 @@ export const REGIONAL_SETS: BrickSet[] = [
         label: 'Détail entrée',
         shortLabel: 'Entrée',
         type: 'image',
-        src: '/src/assets/images/nord_detail_entree_1795806414419.jpg',
+        src: nordDetailEntreeImg,
         alt: 'Gros plan sur le perron, la porte cintrée et les rosiers de la maison du Nord',
         caption: 'Détail macro de la porte à imposte demi-lune, des marches et des rosiers',
+      },
+      {
+        id: 'nord-3d',
+        label: 'Rendu 3D 360°',
+        shortLabel: 'Vue 3D',
+        type: '3d',
+        alt: 'Rendu 3D interactif de la Maison en Briques Rouges du Nord',
+        caption: 'Explorez chaque brique à 360°, changez d’angle ou soulevez la toiture',
       },
     ],
   },
   {
     id: 'alsace',
     ref: 'RÉF. ALS-1804',
+    plaqueText: 'ALS-1804 · Alsace',
     region: 'Alsace',
     title: "Maison à Colombages d'Alsace",
     subtitle: 'Pans de bois sculptés, volets verts & nid de cigognes',
@@ -106,24 +121,34 @@ export const REGIONAL_SETS: BrickSet[] = [
       'Colombages croisés en relief et encorbellement d’étage',
       'Volets persiennés vert forêt avec bacs à géraniums fleuris',
       'Cheminée sommée d’un nid de cigognes et cour pavée',
+      'Rendu 3D interactif à 360° dans le même style brique sur socle noir',
     ],
-    thumbnail: '/src/assets/images/set_alsace_1795806415462.jpg',
-    hasInteractive3D: false,
+    thumbnail: setAlsaceImg,
+    hasInteractive3D: true,
     views: [
       {
         id: 'alsace-main',
         label: 'Vue 3/4 avant',
-        shortLabel: '3/4 Avant',
+        shortLabel: 'Photo studio',
         type: 'image',
-        src: '/src/assets/images/set_alsace_1795806415462.jpg',
+        src: setAlsaceImg,
         alt: "Maquette en briques de la Maison à Colombages d'Alsace sur socle noir",
         caption: 'Façade à pans de bois, cour pavée et toiture en tuiles nuancées',
+      },
+      {
+        id: 'alsace-3d',
+        label: 'Rendu 3D 360°',
+        shortLabel: 'Vue 3D',
+        type: '3d',
+        alt: "Rendu 3D interactif de la Maison à Colombages d'Alsace",
+        caption: 'Pivotez la maquette alsacienne à 360° et soulevez la toiture',
       },
     ],
   },
   {
     id: 'bretagne',
     ref: 'RÉF. BRE-1820',
+    plaqueText: 'BRE-1820 · Bretagne',
     region: 'Bretagne',
     title: 'Chaumière & Pierre de Bretagne',
     subtitle: 'Granit gris appareillé, toit de chaume & hortensias bleus',
@@ -139,24 +164,34 @@ export const REGIONAL_SETS: BrickSet[] = [
       'Appareillage de pierres de granit en briques nuancées gris clair et anthracite',
       'Toiture de chaume texturée avec double lucarne cintrée',
       'Volets bleu ardoise, muret en pierre sèche et hortensias côtiers',
+      'Rendu 3D interactif à 360° avec ouverture du toit de chaume',
     ],
-    thumbnail: '/src/assets/images/set_bretagne_1795806417178.jpg',
-    hasInteractive3D: false,
+    thumbnail: setBretagneImg,
+    hasInteractive3D: true,
     views: [
       {
         id: 'bretagne-main',
         label: 'Vue 3/4 avant',
-        shortLabel: '3/4 Avant',
+        shortLabel: 'Photo studio',
         type: 'image',
-        src: '/src/assets/images/set_bretagne_1795806417178.jpg',
+        src: setBretagneImg,
         alt: 'Maquette en briques de la Chaumière et Pierre de Bretagne sur socle noir',
         caption: 'Murs en granit, chaume doré, volets bleus et hortensias en fleurs',
+      },
+      {
+        id: 'bretagne-3d',
+        label: 'Rendu 3D 360°',
+        shortLabel: 'Vue 3D',
+        type: '3d',
+        alt: 'Rendu 3D interactif de la Chaumière et Pierre de Bretagne',
+        caption: 'Explorez la chaumière bretonne sous tous les angles en 3D',
       },
     ],
   },
   {
     id: 'provence',
     ref: 'RÉF. PRV-1845',
+    plaqueText: 'PRV-1845 · Provence',
     region: 'Provence',
     title: 'Mas Provençal en Pierre & Tuiles',
     subtitle: 'Pierre calcaire miel, pergola ombragée & rangs de lavande',
@@ -172,24 +207,34 @@ export const REGIONAL_SETS: BrickSet[] = [
       'Porche d’entrée en arche de pierre et volets bleu lavande',
       'Pergola en bois couverte de feuillage grimpant sur terrasse dallée',
       'Cour gravillonnée, olivier en terre cuite, cyprès et massif de lavande',
+      'Rendu 3D interactif à 360° avec ouverture de la toiture en tuiles',
     ],
-    thumbnail: '/src/assets/images/set_provence_1795806422118.jpg',
-    hasInteractive3D: false,
+    thumbnail: setProvenceImg,
+    hasInteractive3D: true,
     views: [
       {
         id: 'provence-main',
         label: 'Vue 3/4 avant',
-        shortLabel: '3/4 Avant',
+        shortLabel: 'Photo studio',
         type: 'image',
-        src: '/src/assets/images/set_provence_1795806422118.jpg',
+        src: setProvenceImg,
         alt: 'Maquette en briques du Mas Provençal en Pierre et Tuiles sur socle noir',
         caption: 'Pierres blondes, porche voûté, pergola végétalisée et lavandes',
+      },
+      {
+        id: 'provence-3d',
+        label: 'Rendu 3D 360°',
+        shortLabel: 'Vue 3D',
+        type: '3d',
+        alt: 'Rendu 3D interactif du Mas Provençal en Pierre et Tuiles',
+        caption: 'Inspectez le mas provençal, sa pergola et son cyprès en 3D',
       },
     ],
   },
   {
     id: 'savoie',
     ref: 'RÉF. SAV-1860',
+    plaqueText: 'SAV-1860 · Savoie',
     region: 'Savoie',
     title: 'Chalet Alpin de Savoie',
     subtitle: 'Soubassement minéral, madriers bois & toiture enneigée',
@@ -205,18 +250,27 @@ export const REGIONAL_SETS: BrickSet[] = [
       'Étage en rondins de bois profilés et balcon ciselé aux jardinières rouges',
       'Large toiture en ardoise soulignée de congères blanches',
       'Abri à bûches empilées et conifères alpins sur socle hivernal',
+      'Rendu 3D interactif à 360° avec ouverture du toit enneigé',
     ],
-    thumbnail: '/src/assets/images/set_savoie_1795806420051.jpg',
-    hasInteractive3D: false,
+    thumbnail: setSavoieImg,
+    hasInteractive3D: true,
     views: [
       {
         id: 'savoie-main',
         label: 'Vue 3/4 avant',
-        shortLabel: '3/4 Avant',
+        shortLabel: 'Photo studio',
         type: 'image',
-        src: '/src/assets/images/set_savoie_1795806420051.jpg',
+        src: setSavoieImg,
         alt: 'Maquette en briques du Chalet Alpin de Savoie sur socle noir',
         caption: 'Madriers bois, soubassement pierre, bûcher couvert et neige fraîche',
+      },
+      {
+        id: 'savoie-3d',
+        label: 'Rendu 3D 360°',
+        shortLabel: 'Vue 3D',
+        type: '3d',
+        alt: 'Rendu 3D interactif du Chalet Alpin de Savoie',
+        caption: 'Explorez le chalet alpin, le bûcher et le balcon en 3D',
       },
     ],
   },
