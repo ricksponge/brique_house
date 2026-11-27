@@ -2,16 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ChevronDown, ChevronUp, Eye, Layers, RotateCcw } from 'lucide-react';
+import { ChevronDown, ChevronUp, Download, Eye, Layers, RotateCcw } from 'lucide-react';
 import { RegionalSetId } from '../data/sets';
 import { createBrickPalette } from '../three/brickMaterials';
 import { CameraPreset, buildRegionalHouse } from '../three/buildRegionalHouse';
 
 interface RegionalHouse3DProps {
   setId: RegionalSetId;
+  onExportStudio?: () => void;
 }
 
-export function RegionalHouse3D({ setId }: RegionalHouse3DProps) {
+export function RegionalHouse3D({ setId, onExportStudio }: RegionalHouse3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [presets, setPresets] = useState<CameraPreset[]>([]);
   const [activePreset, setActivePreset] = useState<string>('front');
@@ -402,6 +403,18 @@ export function RegionalHouse3D({ setId }: RegionalHouse3DProps) {
               <Layers className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{roofOpen ? 'Fermer le toit' : 'Ouvrir le toit'}</span>
             </button>
+
+            {onExportStudio && (
+              <button
+                type="button"
+                onClick={onExportStudio}
+                title="Exporter au format LDraw (.ldr) pour BrickLink Studio 2.0"
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#d4a359]/45 bg-[#d4a359]/12 px-2.5 py-1 text-xs font-medium text-[#eab96e] whitespace-nowrap transition-colors hover:bg-[#d4a359]/25 focus-visible:outline-2 focus-visible:outline-[#d4a359]"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>Studio 2.0 (.ldr)</span>
+              </button>
+            )}
 
             <button
               type="button"

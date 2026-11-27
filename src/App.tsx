@@ -5,6 +5,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Download,
   ShoppingBag,
 } from 'lucide-react';
 import {
@@ -17,6 +18,7 @@ import { RegionalHouse3D } from './components/RegionalHouse3D';
 import { SetFallbackSvg } from './components/SetFallbackSvg';
 import { CartItem, CartPanel } from './components/CartPanel';
 import { OrderModal } from './components/OrderModal';
+import { downloadStudioLdr } from './utils/exportLdraw';
 
 export default function App() {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -311,7 +313,10 @@ export default function App() {
             {/* Main Visual Viewport (Studio Photo or Interactive 3D Canvas) */}
             <div className="relative h-[360px] w-full bg-[#dcd6cb] sm:h-[450px] lg:h-[490px]">
               {currentView.type === '3d' ? (
-                <RegionalHouse3D setId={currentSet.id} />
+                <RegionalHouse3D
+                  setId={currentSet.id}
+                  onExportStudio={() => downloadStudioLdr(currentSet)}
+                />
               ) : failedImages[currentView.id] || !currentView.src ? (
                 <SetFallbackSvg
                   setId={currentSet.id}
@@ -520,6 +525,16 @@ export default function App() {
                 >
                   <span>Set suivant</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => downloadStudioLdr(currentSet)}
+                  title="Télécharger le fichier LDraw (.ldr) compatible BrickLink Studio 2.0"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#d4a359]/35 bg-[#1b202b] px-4 py-3 text-sm font-medium text-[#eab96e] whitespace-nowrap transition-colors duration-150 hover:border-[#eab96e] hover:bg-[#d4a359]/12 focus-visible:outline-2 focus-visible:outline-[#d4a359]"
+                >
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Exporter Studio 2.0 (.ldr)</span>
                 </button>
               </div>
             </div>
