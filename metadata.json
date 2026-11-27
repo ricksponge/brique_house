@@ -1,0 +1,6 @@
+{
+  "name": "ATELIER BRIQUES — Collection Architecture Régionale 18+",
+  "description": "Boutique collector de maquettes architecturales françaises en briques pour adultes (18+) : Nord-Pas-de-Calais avec rendu 3D interactif, Alsace, Bretagne, Provence et Savoie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
